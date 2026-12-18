@@ -694,6 +694,18 @@
   .tc-mania-b{ font-weight:700; font-size:14px; color:var(--ink); line-height:2; }
   .gi-rarity ruby rt{ color:inherit; }
   .tc-art{ cursor:pointer; }
+  .tc-artwrap{ position:relative; padding-top:6px; }
+  .tc-bubble{ position:absolute; left:50%; top:0; z-index:3; width:max-content; max-width:min(330px,86vw);
+    transform:translate(-50%,-6px) scale(.6); opacity:0; pointer-events:none;
+    background:#fff; border:4px solid var(--ink); border-radius:20px; padding:8px 14px;
+    font-weight:800; font-size:16px; line-height:1.6; color:var(--ink); text-align:center;
+    box-shadow:0 5px 0 var(--shadow); transition:transform .25s cubic-bezier(.2,1.6,.45,1), opacity .2s; word-break:keep-all; }
+  .tc-bubble::after{ content:''; position:absolute; left:50%; bottom:-14px; transform:translateX(-50%);
+    border:10px solid transparent; border-top:12px solid var(--ink); }
+  .tc-bubble.show{ opacity:1; transform:translate(-50%,-6px) scale(1); }
+  .tc-art.hop{ animation:frogHop .7s cubic-bezier(.3,1.4,.5,1), itemFloat 2.4s ease-in-out .7s infinite; }
+  @keyframes frogHop{ 0%{ transform:translateY(0) scale(1,1);} 18%{ transform:translateY(4px) scale(1.12,.86);} 45%{ transform:translateY(-34px) scale(.94,1.08);} 75%{ transform:translateY(0) scale(1.08,.92);} 100%{ transform:translateY(0) scale(1,1);} }
+  .tc-hint{ font-size:12px; font-weight:800; color:var(--ink-soft); margin-top:-2px; }
   .photo-btn{ font-family:'Mochiy Pop P One'; font-size:15px; color:#fff; cursor:pointer; margin:4px auto 2px; display:block;
     padding:8px 18px; border-radius:999px; border:3px solid #1f6f3a; background:linear-gradient(180deg,#5fd07a,#2f9e4f); box-shadow:0 4px 0 #1f6f3a; }
   .photo-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #1f6f3a; }
@@ -1712,7 +1724,8 @@ function cardHTML(it){
   return '' +
     '<div class="tc-top"><span class="tc-co ' + G.cls + '">' + rb(G.label) + '</span>' +
       '<span class="tc-now">📏 ' + it.size + '</span></div>' +
-    '<div class="tc-art">' + trainSVG(it) + '</div>' +
+    '<div class="tc-artwrap" data-id="' + it.id + '"><div class="tc-bubble"></div><div class="tc-art">' + trainSVG(it) + '</div></div>' +
+    '<div class="tc-hint">👆 カエルを タップすると じこしょうかいするよ</div>' +
     photoBoxHTML(it) +
     '<div class="tc-name">' + rb(it.name) + '</div>' +
     '<div class="tc-desc">' + rb(it.desc) + '</div>' +
@@ -1785,6 +1798,7 @@ async function togglePhoto(btn){
   const card = btn.closest('.train-card'); if(!card) return;
   const box = card.querySelector('.tc-photo'), art = card.querySelector('.tc-art');
   const id = btn.dataset.id;
+  card.querySelector('.tc-bubble').classList.remove('show');
   if(!box.hidden){ box.hidden = true; art.hidden = false; btn.textContent = '📷 ホンモノを みる'; tone(660,0.06,'triangle',0.1); return; }
   box.hidden = false; art.hidden = true; btn.textContent = '🎨 えに もどす';
   tone(880,0.06,'triangle',0.1); tone(1320,0.08,'triangle',0.1,0.05);
@@ -1809,8 +1823,47 @@ async function togglePhoto(btn){
 document.addEventListener('click', (e) => {
   const b = e.target.closest('.photo-btn');
   if(b){ e.stopPropagation(); togglePhoto(b); return; }
-  const a = e.target.closest('.train-card .tc-art, .train-card .tc-photo');
-  if(a && !e.target.closest('a')){ const btn = a.closest('.train-card').querySelector('.photo-btn'); if(btn) togglePhoto(btn); }
+});
+
+
+/* =========================================================
+   じこしょうかい（絵を タップすると カエルが はねて しゃべる）
+   ========================================================= */
+const INTRO = {"amagaeru": "ぼく ニホンアマガエル！ ゆびの きゅうばんで まどにも くっつけるよ！", "amagaeru_br": "ちゃいろでも アマガエルだよ！ いろを かえて かくれんぼが とくい！", "schlegel": "わたしは シュレーゲルアオガエル。きんいろの めが じまんなの！", "moriao": "モリアオガエルだよ！ きの うえに あわの たまごを うむんだ！", "tonosama": "とのさまだぞ！ ながい あしで ぴょーんと とおくまで とべるぞ！", "tsuchi": "ツチガエルだよ。いぼいぼ からだで、ちょっと くさいんだ。えへへ。", "numa": "ヌマガエルだよ！ せなかの しろい すじが めじるし！", "nihonaka": "ニホンアカガエル！ さむい うちから はるを しらせに くるよ！", "yamaaka": "ヤマアカガエルだよ！ やまの ちかくに すんでるんだ！", "hiki": "おれは アズマヒキガエル。どっしり のっしのっし あるくのさ。", "ushi": "ウシガエルだ！ ブォー ブォー！ ウシみたいな こえでしょ？", "kajika": "カジカガエルです。フィフィフィ… きれいな こえで うたうよ。", "ishikawa": "イシカワガエル！ にほんで いちばん きれいって いわれてるの！", "akame": "アカメアマガエル！ まっかな めで、てきを びっくり させちゃうよ！", "berutsuno": "ベルツノガエルだ！ おおきな くちで なんでも パクッ！", "tsuno_albino": "しろい ツノガエルだよ！ あかい めが チャームポイント！", "tomato": "トマトガエル！ まんまるで まっか。でも トマトじゃ ないよ！", "glass": "ガラスガエルだよ！ おなかが すけて、しんぞうが みえちゃう！", "koke": "ベトナムコケガエル。こけの ふりして かくれんぼ ちゅう…", "ieame": "イエアメガエル〜。むっちり のんびり、ひとが すきだよ〜。", "suzu": "スズガエル！ あぶない ときは まっかな おなかを みせるよ！", "mantella": "キンイロアデガエル！ オレンジの ぴかぴか からだが じまん！", "milk": "ミルキーフロッグ！ しましま もようと おおきな ゆびが じまん！", "afriushi": "アフリカウシガエルだ！ からだも くいしんぼうも せかいきゅう！", "budgett": "バジェットガエル！ おこると「ギャー！」って さけぶよ！", "cobalt": "コバルトヤドクガエル！ サンシャインすいぞくかんにも いるよ！", "ichigo": "イチゴヤドクガエル！ あかい からだに あおい ズボンだよ！", "kiobi": "キオビヤドクガエル！ きいろと くろの しましまが めじるし！", "madara": "マダラヤドクガエル！ みどりと くろの まだら もようだよ！", "moudoku": "モウドクフキヤガエル！ どくの つよさは ナンバーワン！", "aizome": "アイゾメヤドクガエル！ きいろい せなかと あおい あしだよ！", "miiro": "ミイロヤドクガエル！ せなかの しろい 3ぼん すじを みて！", "amime": "アミメヤドクガエル！ とっても ちいさいけど、めだつでしょ？", "oyabun": "わしが おやぶんヤドクガエルじゃ！ よくぞ みつけたな！"};
+let jaVoice = null;
+function pickVoice(){
+  try{ const vs = speechSynthesis.getVoices(); jaVoice = vs.find(v => /^ja/i.test(v.lang)) || null; }catch(e){}
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function sndRibbit(boss){
+  const b = boss ? 0.6 : 1;
+  tone(320*b,0.07,'square',0.11); tone(240*b,0.09,'square',0.11,0.08);
+  tone(330*b,0.07,'square',0.11,0.22); tone(250*b,0.1,'square',0.11,0.3);
+}
+function speakIntro(id){
+  if(!('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(INTRO[id] || '');
+    u.lang = 'ja-JP'; if(jaVoice) u.voice = jaVoice;
+    u.rate = 0.95; u.pitch = id === 'oyabun' ? 0.6 : 1.35;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function introduce(card){
+  const wrap = card && card.querySelector('.tc-artwrap'); if(!wrap) return;
+  const id = wrap.dataset.id, art = wrap.querySelector('.tc-art'), bub = wrap.querySelector('.tc-bubble');
+  if(!art || art.hidden) return;
+  bub.textContent = INTRO[id] || '';
+  bub.classList.remove('show'); art.classList.remove('hop'); void art.offsetWidth;
+  bub.classList.add('show'); art.classList.add('hop');
+  clearTimeout(bub._t); bub._t = setTimeout(() => bub.classList.remove('show'), 4200);
+  sndRibbit(id === 'oyabun');
+  setTimeout(() => speakIntro(id), 380);
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.train-card .tc-art');
+  if(a) introduce(a.closest('.train-card'));
 });
 
 const collection = {};       // id -> もっている かず
@@ -1907,6 +1960,7 @@ function openGachaAnim(item, isNew){
 
     gachaItem.classList.add('show');
     sndPoyon();
+    setTimeout(() => { if(gachaItem.classList.contains('show')) introduce(document.getElementById('giBody')); }, item.rarity === 'x' ? 1900 : 900);
 
     if(item.rarity === 'r'){
       gachaRays.classList.add('go');
@@ -1930,6 +1984,7 @@ function openGachaAnim(item, isNew){
   }, openDelay);
 }
 function closeGacha(){
+  try{ speechSynthesis.cancel(); }catch(e){}
   gachaOverlay.classList.remove('show');
   gachaRays.classList.remove('go','gold');
 }
@@ -1986,7 +2041,7 @@ function openDetail(it){
   document.getElementById('detailOverlay').classList.add('show');
   tone(880,0.06,'triangle',0.1); tone(1175,0.08,'triangle',0.1,0.05);
 }
-function closeDetail(){ document.getElementById('detailOverlay').classList.remove('show'); }
+function closeDetail(){ try{ speechSynthesis.cancel(); }catch(e){} document.getElementById('detailOverlay').classList.remove('show'); }
 document.getElementById('dtClose').addEventListener('click', closeDetail);
 document.getElementById('detailOverlay').addEventListener('click', (e) => { if(e.target.id === 'detailOverlay') closeDetail(); });
 
