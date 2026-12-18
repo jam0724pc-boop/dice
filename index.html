@@ -765,6 +765,104 @@
     .jump-btn{ font-size:42px; padding:20px 64px; }
   }
 
+
+  /* =========================================================
+     案A：もりの いけ（ホーム・ポップアップの 見た目）
+     ========================================================= */
+  :root{ --wood:#8a5a2b; --wood-deep:#5e3a17; --cream:#fffaf0; --leaf:#5cb85c; --leaf-deep:#2f6b2a; }
+  body{
+    background:
+      linear-gradient(180deg,#bfe7ff 0%,#dcf3ff 52%,#c9ecb0 52.2%,#a5dc8c 100%);
+    background-attachment:fixed;
+  }
+  .bg-stars{ display:none; }
+  .scenery{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .scenery .cloud{ position:absolute; height:44px; border-radius:999px; background:#fff; opacity:.9; animation:cloudMove 60s linear infinite; }
+  .scenery .cloud::before,.scenery .cloud::after{ content:''; position:absolute; background:#fff; border-radius:50%; }
+  .scenery .cloud::before{ width:56%; height:150%; left:14%; top:-60%; }
+  .scenery .cloud::after{ width:38%; height:120%; right:12%; top:-40%; }
+  @keyframes cloudMove{ from{ transform:translateX(-30vw); } to{ transform:translateX(130vw); } }
+  .scenery .hill{ position:absolute; border-radius:50%; background:#b4e39b; }
+  .scenery .pond{ position:absolute; left:50%; bottom:-24vh; width:120vw; height:56vh; transform:translateX(-50%); border-radius:50%;
+    background:radial-gradient(ellipse at 50% 28%,#9edcf7 0%,#5db4e0 55%,#3f97c8 100%); box-shadow:inset 0 12px 0 #c4ecfc; }
+  .scenery .ripple{ position:absolute; border:3px solid rgba(255,255,255,.7); border-radius:50%; animation:ripple 4s ease-out infinite; }
+  @keyframes ripple{ 0%{ transform:scale(.3); opacity:.9; } 100%{ transform:scale(1.6); opacity:0; } }
+  .scenery .pad{ position:absolute; border-radius:50%; background:#6cc36c; box-shadow:inset 0 -5px 0 #3d8b3d; }
+  .scenery .reed{ position:absolute; bottom:0; width:9px; border-radius:6px; background:#5a9a3a; transform-origin:bottom; animation:sway 5s ease-in-out infinite; }
+  .scenery .reed::after{ content:''; position:absolute; top:-34px; left:-6px; width:21px; height:44px; border-radius:11px; background:#8a5a2b; }
+  @keyframes sway{ 0%,100%{ transform:rotate(-2deg); } 50%{ transform:rotate(3deg); } }
+
+  .coin-box{ background:var(--cream); border-color:var(--wood); box-shadow:0 6px 0 var(--wood-deep); }
+  .coin-reset{ background:var(--leaf); box-shadow:0 3px 0 var(--leaf-deep); }
+  .title{ color:#fff4c8; background:linear-gradient(180deg,#a26c36,var(--wood)); border:5px solid var(--wood-deep); border-radius:18px;
+    padding:8px 18px 10px; box-shadow:0 6px 0 var(--wood-deep), 0 10px 16px rgba(0,0,0,.15);
+    text-shadow:0 3px 0 var(--wood-deep); position:relative; }
+  .title::before,.title::after{ content:''; position:absolute; top:-16px; width:6px; height:16px; background:var(--wood-deep); border-radius:3px; }
+  .title::before{ left:22%; } .title::after{ right:22%; }
+  .ctrl-label{ color:#6b4a22; }
+  .custom-toggle{ background:#fff; border:4px dashed var(--wood); color:#6b4a22; box-shadow:none; }
+  .reward-btn{ display:flex; align-items:center; justify-content:center; gap:4px; }
+  .reward-btn .rb-frog{ width:54px; height:54px; flex:none; margin:-10px 0 -10px -6px; }
+  .reward-btn .rb-frog svg{ width:54px; height:54px; display:block; }
+  .reward-btn.collection{ background:linear-gradient(180deg,#8fdc8a,#3c9a32); border-color:var(--leaf-deep); box-shadow:0 5px 0 var(--leaf-deep); }
+  .reward-btn.collection:active{ box-shadow:0 2px 0 var(--leaf-deep); }
+  .jump-btn{ border-color:#1f5a1a; background:linear-gradient(180deg,#9be86b 0%,#5cc24a 40%,#3c9a32 100%);
+    box-shadow:0 8px 0 #1f5a1a, 0 12px 18px rgba(0,0,0,.2); text-shadow:0 3px 0 #1f5a1a; }
+  .jump-btn:active{ box-shadow:0 3px 0 #1f5a1a, 0 6px 10px rgba(0,0,0,.2); }
+
+  /* あいぼうの カエル */
+  .stage{ gap:6px; }
+  .hero{ position:relative; width:220px; height:150px; flex:none; }
+  .hero-pad{ position:absolute; left:10px; right:10px; bottom:8px; height:46px; border-radius:50%;
+    background:radial-gradient(ellipse at 50% 35%,#8bd68b,#4caf50 70%); box-shadow:inset 0 -7px 0 #2f7d32, 0 6px 0 rgba(30,90,130,.25); }
+  .hero-pad::after{ content:''; position:absolute; left:46%; top:0; width:30px; height:24px; background:#5db4e0; clip-path:polygon(0 0,100% 0,50% 100%); }
+  .hero-pad.squish{ animation:padSquish .35s ease; }
+  @keyframes padSquish{ 0%,100%{ transform:scale(1,1); } 40%{ transform:scale(1.08,.8) translateY(4px); } }
+  .hero-frog{ position:absolute; left:50%; bottom:6px; width:190px; height:190px; margin-left:-95px; padding:0; border:none; background:none;
+    cursor:pointer; transform-origin:50% 85%; z-index:3; }
+  .hero-frog svg{ width:100%; height:100%; display:block; pointer-events:none; }
+  .hero-frog svg > path:first-of-type, .hero-frog svg > ellipse:first-of-type{ }
+  .hero-frog.hop{ animation:frogHop .7s cubic-bezier(.3,1.4,.5,1); }
+  .hero-frog.leap{ animation:frogLeap 1.05s cubic-bezier(.33,.9,.4,1); z-index:6; }
+  @keyframes frogLeap{
+    0%{ transform:translateY(0) scale(1,1) rotate(0); }
+    12%{ transform:translateY(8px) scale(1.2,.76) rotate(0); }
+    29%{ transform:translateY(var(--jh)) scale(.86,1.18) rotate(0); }
+    35%{ transform:translateY(calc(var(--jh) + 12px)) scale(1.14,.86) rotate(0); }
+    60%{ transform:translateY(calc(var(--jh) * .45)) scale(1,1) rotate(200deg); }
+    80%{ transform:translateY(0) scale(1,1) rotate(360deg); }
+    86%{ transform:translateY(6px) scale(1.22,.78) rotate(360deg); }
+    100%{ transform:translateY(0) scale(1,1) rotate(360deg); }
+  }
+  .hero-bubble{ top:-64px; z-index:7; }
+  .hero-pow{ position:absolute; left:50%; top:-60px; z-index:8; pointer-events:none; opacity:0;
+    font-family:'Mochiy Pop P One'; font-size:28px; color:#d6332a; background:#fff; border:4px solid #d6332a;
+    border-radius:14px; padding:0 12px; transform:translate(-50%,0) rotate(-6deg) scale(.4); }
+  .hero-pow.go{ animation:powPop .7s ease-out forwards; }
+  @keyframes powPop{ 0%{ opacity:0; transform:translate(-50%,0) rotate(-6deg) scale(.4);} 20%{ opacity:1; transform:translate(-50%,-10px) rotate(-6deg) scale(1.15);} 70%{ opacity:1; transform:translate(-50%,-18px) rotate(-6deg) scale(1);} 100%{ opacity:0; transform:translate(-50%,-30px) rotate(-6deg) scale(.9);} }
+  .hero-pick{ position:absolute; right:-118px; bottom:16px; z-index:4; font-family:'Mochiy Pop P One'; font-size:13px; color:#6b4a22;
+    background:var(--cream); border:3px solid var(--wood); border-radius:999px; padding:7px 12px; box-shadow:0 4px 0 var(--wood-deep); cursor:pointer; white-space:nowrap; }
+  .hero-pick:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--wood-deep); }
+  @media (max-width:560px){ .hero-pick{ right:-70px; bottom:-4px; font-size:12px; } }
+  .pick-cell{ cursor:pointer; font:inherit; padding:0; }
+  .pick-cell.locked{ cursor:default; }
+  .pick-cell.picked{ outline:5px solid #ffd234; outline-offset:2px; }
+  .pick-cell.picked::before{ content:'えらんでる'; position:absolute; top:4px; left:4px; z-index:2; font-size:10px; font-weight:800;
+    color:#fff; background:var(--leaf-deep); border-radius:999px; padding:1px 6px; }
+
+  /* ポップアップを 木と はっぱの いろに */
+  .coll-card, .result-card, .gacha-item{ border-color:var(--wood-deep) !important; }
+  .coll-card{ background:linear-gradient(180deg,var(--cream),#f3fbe9); }
+  .coll-head{ background:linear-gradient(180deg,var(--cream),var(--cream) 70%,rgba(255,250,240,0)); }
+  .coll-bar{ border-color:var(--wood-deep); }
+
+  @media (min-width:1000px) and (orientation:landscape){
+    .controls{ background:var(--cream); border:6px solid var(--wood); border-radius:28px; margin:4px 0 16px 16px;
+      box-shadow:0 8px 0 var(--wood-deep), inset 0 0 0 4px #f1e2c6; }
+    .stage{ gap:4px; }
+    .hero{ height:170px; }
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:.001s !important; animation-iteration-count:1 !important; }
     .die-jumper.jumping{ animation:none; }
@@ -774,6 +872,22 @@
 <body>
 
 <div class="bg-stars" id="bgStars" aria-hidden="true"></div>
+<div class="scenery" aria-hidden="true">
+  <div class="cloud" style="top:9%;width:150px;animation-duration:70s;animation-delay:-20s"></div>
+  <div class="cloud" style="top:20%;width:110px;animation-duration:90s;animation-delay:-55s"></div>
+  <div class="cloud" style="top:5%;width:90px;animation-duration:80s;animation-delay:-5s"></div>
+  <div class="hill" style="left:-10vw;top:44%;width:60vw;height:30vh"></div>
+  <div class="hill" style="right:-14vw;top:46%;width:56vw;height:26vh;background:#a8dc8d"></div>
+  <div class="pond"></div>
+  <div class="ripple" style="left:30%;bottom:12%;width:80px;height:24px"></div>
+  <div class="ripple" style="left:78%;bottom:20%;width:60px;height:18px;animation-delay:-2s"></div>
+  <div class="pad" style="left:14%;bottom:8%;width:100px;height:30px"></div>
+  <div class="pad" style="right:10%;bottom:14%;width:120px;height:36px"></div>
+  <div class="pad" style="right:30%;bottom:3%;width:70px;height:22px"></div>
+  <div class="reed" style="left:2%;height:150px"></div><div class="reed" style="left:3.6%;height:200px;animation-delay:-1s"></div>
+  <div class="reed" style="right:2%;height:180px;animation-delay:-2s"></div><div class="reed" style="right:3.8%;height:130px;animation-delay:-3s"></div><div class="reed" style="right:5.4%;height:210px;animation-delay:-.5s"></div>
+</div>
+
 
 <div class="shake-wrap" id="shakeWrap">
 
@@ -841,11 +955,30 @@
   <!-- サイコロ ステージ -->
   <main class="stage">
     <div class="dice-area" id="diceArea" aria-live="polite"></div>
+    <div class="hero" id="hero">
+      <div class="hero-pow" id="heroPow">ポン！</div>
+      <div class="tc-bubble hero-bubble" id="heroBubble"></div>
+      <div class="hero-pad" id="heroPad"></div>
+      <button class="hero-frog" id="heroFrog" type="button" aria-label="あいぼうの カエル"></button>
+      <button class="hero-pick" id="heroPick" type="button">🔄 カエルを えらぶ</button>
+    </div>
     <button class="jump-btn" id="jumpBtn" type="button">
       <span class="arrow">▲</span> JUMP!
     </button>
   </main>
 
+</div>
+
+<!-- あいぼう えらび -->
+<div class="coll-overlay" id="pickOverlay">
+  <div class="coll-card">
+    <div class="coll-head">
+      <span>🐸 サイコロを ふる カエル</span>
+      <button class="coll-close" id="pickClose" type="button">とじる</button>
+    </div>
+    <div class="coll-sub">ガチャで あつめた カエルから えらべるよ</div>
+    <div class="coll-grid pick-grid" id="pickGrid"></div>
+  </div>
 </div>
 
 <!-- 結果ポップアップ -->
@@ -1224,8 +1357,9 @@ function rollAll(){
   const results = [];
   let landedCount = 0;
 
+  const hit = heroLeap();            // カエルが ブロックを たたくまで まつ
   dice.forEach((d, i) => {
-    const delay = i * 250;           // 0.25秒ずつ ずらして跳ねる
+    const delay = hit + i * 250;     // 0.25秒ずつ ずらして跳ねる
     const chosen = faceSet[Math.floor(Math.random() * faceSet.length)];
     results[i] = chosen;
 
@@ -1354,7 +1488,7 @@ function saveState(announce){
   if(!saveReady) return;          // 読みこみ中は ほぞんしない
   try{
     const customText = (document.getElementById('customInput') || {}).value || '';
-    const data = { v:2, coins, collection, color:currentColor, preset:currentPreset, customText, rates:gachaRates };
+    const data = { v:2, coins, collection, color:currentColor, preset:currentPreset, customText, rates:gachaRates, hero:heroId };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     if(announce) showSaved();
   }catch(e){ /* プレビューなど ほぞんできない環境は そのまま続行 */ }
@@ -1371,6 +1505,7 @@ function loadState(){
         if(ITEMS.some(it => it.id === k)) collection[k] = d.collection[k];
       });
     }
+    if(typeof d.hero === 'string' && ITEMS.some(it => it.id === d.hero)) heroId = d.hero;
     if(d.color && DICE_COLORS[d.color]) currentColor = d.color;
     if(d.preset && (PRESETS[d.preset] || d.preset === 'custom')) currentPreset = d.preset;
     // 電車ガチャの ころの ほぞん（x が ない）は、カエル用の さいしょの かくりつに する
@@ -1826,30 +1961,71 @@ document.addEventListener('click', (e) => {
 });
 
 
+
+/* =========================================================
+   カエルの 音（ジャンプ・ポン・ぺたっ・なきごえ）
+   ========================================================= */
+function sweepTone(f0, f1, dur, type='sine', vol=0.18, when=0){
+  const ctx = getCtx(); if(!ctx) return;
+  const t = ctx.currentTime + when;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+/* ぶるぶる ふるえる 音（なきごえの もと） */
+function croakTone(freq, dur, rate, type='sawtooth', vol=0.16, when=0, bend=1){
+  const ctx = getCtx(); if(!ctx) return;
+  const t = ctx.currentTime + when;
+  const o = ctx.createOscillator(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+  const f = ctx.createBiquadFilter();
+  o.type = type; o.frequency.setValueAtTime(freq, t); o.frequency.linearRampToValueAtTime(freq * bend, t + dur);
+  f.type = 'lowpass'; f.frequency.value = Math.min(4000, freq * 6); f.Q.value = 2;
+  lfo.type = 'square'; lfo.frequency.value = rate; lg.gain.value = vol * 0.5;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(vol * 0.5, t + 0.015);
+  g.gain.setValueAtTime(vol * 0.5, t + dur - 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+  lfo.connect(lg); lg.connect(g.gain);
+  o.connect(f); f.connect(g); g.connect(ctx.destination);
+  o.start(t); lfo.start(t); o.stop(t + dur + 0.02); lfo.stop(t + dur + 0.02);
+}
+function sndFrogJump(){ sweepTone(280, 1150, 0.26, 'sine', 0.2); sweepTone(560, 2300, 0.2, 'triangle', 0.05); }
+function sndBlockHit(){ tone(880, 0.09, 'square', 0.14); tone(1320, 0.14, 'triangle', 0.14, 0.05); }
+function sndPeta(){ sweepTone(420, 150, 0.1, 'sine', 0.24); tone(90, 0.08, 'sine', 0.16, 0.01); }
+
+/* なきごえの しゅるい */
+const CALL_TYPE = {
+  ushi:'buo', afriushi:'buo', hiki:'kuku', tsuchi:'kuku', koke:'kuku',
+  kajika:'fifi', schlegel:'kororo', moriao:'kororo', ishikawa:'kororo', glass:'pipi',
+  berutsuno:'gero', tsuno_albino:'gero', budgett:'gyaa', tomato:'gero', oyabun:'boss',
+  cobalt:'jiji', ichigo:'jiji', kiobi:'jiji', madara:'jiji', moudoku:'jiji', aizome:'jiji', miiro:'jiji', amime:'jiji', mantella:'jiji',
+};
+function sndCall(id){
+  switch(CALL_TYPE[id] || 'kero'){
+    case 'buo':   croakTone(95, 0.65, 16, 'sawtooth', 0.3, 0, 0.85); break;               // ブォー
+    case 'kuku':  [0, 0.16, 0.32].forEach(w => croakTone(240, 0.12, 30, 'sawtooth', 0.22, w)); break; // クックッ
+    case 'fifi':  [0, 0.2, 0.36, 0.5].forEach((w, i) => sweepTone(1700 + i*80, 2500 + i*80, 0.13, 'sine', 0.14, w)); break; // フィフィフィ
+    case 'kororo':croakTone(700, 0.42, 22, 'triangle', 0.22, 0, 0.9); break;               // コロロロ
+    case 'pipi':  [0, 0.14].forEach(w => sweepTone(3000, 3600, 0.08, 'sine', 0.12, w)); break;        // ピッピッ
+    case 'gero':  croakTone(170, 0.18, 20, 'sawtooth', 0.28); croakTone(150, 0.4, 16, 'sawtooth', 0.28, 0.24, 0.8); break; // ゲロゲーロ
+    case 'gyaa':  croakTone(520, 0.4, 40, 'sawtooth', 0.22, 0, 0.7); break;                // ギャー
+    case 'jiji':  croakTone(3000, 0.5, 26, 'square', 0.08); break;                         // ジジジジ
+    case 'boss':  croakTone(130, 0.2, 18, 'sawtooth', 0.32); croakTone(110, 0.55, 14, 'sawtooth', 0.32, 0.26, 0.8);
+                  tone(523, 0.12, 'triangle', 0.08, 0.9); tone(784, 0.2, 'triangle', 0.08, 1.0); break; // ゲロ ゲーロ＋キラーン
+    default:      [0, 0.15, 0.38, 0.53].forEach((w, i) => croakTone(i % 2 ? 560 : 520, 0.1, 34, 'sawtooth', 0.2, w)); // ケロケロ
+  }
+}
+
 /* =========================================================
    じこしょうかい（絵を タップすると カエルが はねて しゃべる）
    ========================================================= */
 const INTRO = {"amagaeru": "ぼく ニホンアマガエル！ ゆびの きゅうばんで まどにも くっつけるよ！", "amagaeru_br": "ちゃいろでも アマガエルだよ！ いろを かえて かくれんぼが とくい！", "schlegel": "わたしは シュレーゲルアオガエル。きんいろの めが じまんなの！", "moriao": "モリアオガエルだよ！ きの うえに あわの たまごを うむんだ！", "tonosama": "とのさまだぞ！ ながい あしで ぴょーんと とおくまで とべるぞ！", "tsuchi": "ツチガエルだよ。いぼいぼ からだで、ちょっと くさいんだ。えへへ。", "numa": "ヌマガエルだよ！ せなかの しろい すじが めじるし！", "nihonaka": "ニホンアカガエル！ さむい うちから はるを しらせに くるよ！", "yamaaka": "ヤマアカガエルだよ！ やまの ちかくに すんでるんだ！", "hiki": "おれは アズマヒキガエル。どっしり のっしのっし あるくのさ。", "ushi": "ウシガエルだ！ ブォー ブォー！ ウシみたいな こえでしょ？", "kajika": "カジカガエルです。フィフィフィ… きれいな こえで うたうよ。", "ishikawa": "イシカワガエル！ にほんで いちばん きれいって いわれてるの！", "akame": "アカメアマガエル！ まっかな めで、てきを びっくり させちゃうよ！", "berutsuno": "ベルツノガエルだ！ おおきな くちで なんでも パクッ！", "tsuno_albino": "しろい ツノガエルだよ！ あかい めが チャームポイント！", "tomato": "トマトガエル！ まんまるで まっか。でも トマトじゃ ないよ！", "glass": "ガラスガエルだよ！ おなかが すけて、しんぞうが みえちゃう！", "koke": "ベトナムコケガエル。こけの ふりして かくれんぼ ちゅう…", "ieame": "イエアメガエル〜。むっちり のんびり、ひとが すきだよ〜。", "suzu": "スズガエル！ あぶない ときは まっかな おなかを みせるよ！", "mantella": "キンイロアデガエル！ オレンジの ぴかぴか からだが じまん！", "milk": "ミルキーフロッグ！ しましま もようと おおきな ゆびが じまん！", "afriushi": "アフリカウシガエルだ！ からだも くいしんぼうも せかいきゅう！", "budgett": "バジェットガエル！ おこると「ギャー！」って さけぶよ！", "cobalt": "コバルトヤドクガエル！ サンシャインすいぞくかんにも いるよ！", "ichigo": "イチゴヤドクガエル！ あかい からだに あおい ズボンだよ！", "kiobi": "キオビヤドクガエル！ きいろと くろの しましまが めじるし！", "madara": "マダラヤドクガエル！ みどりと くろの まだら もようだよ！", "moudoku": "モウドクフキヤガエル！ どくの つよさは ナンバーワン！", "aizome": "アイゾメヤドクガエル！ きいろい せなかと あおい あしだよ！", "miiro": "ミイロヤドクガエル！ せなかの しろい 3ぼん すじを みて！", "amime": "アミメヤドクガエル！ とっても ちいさいけど、めだつでしょ？", "oyabun": "わしが おやぶんヤドクガエルじゃ！ よくぞ みつけたな！"};
-let jaVoice = null;
-function pickVoice(){
-  try{ const vs = speechSynthesis.getVoices(); jaVoice = vs.find(v => /^ja/i.test(v.lang)) || null; }catch(e){}
-}
-if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function sndRibbit(boss){
-  const b = boss ? 0.6 : 1;
-  tone(320*b,0.07,'square',0.11); tone(240*b,0.09,'square',0.11,0.08);
-  tone(330*b,0.07,'square',0.11,0.22); tone(250*b,0.1,'square',0.11,0.3);
-}
-function speakIntro(id){
-  if(!('speechSynthesis' in window)) return;
-  try{
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(INTRO[id] || '');
-    u.lang = 'ja-JP'; if(jaVoice) u.voice = jaVoice;
-    u.rate = 0.95; u.pitch = id === 'oyabun' ? 0.6 : 1.35;
-    speechSynthesis.speak(u);
-  }catch(e){}
-}
 function introduce(card){
   const wrap = card && card.querySelector('.tc-artwrap'); if(!wrap) return;
   const id = wrap.dataset.id, art = wrap.querySelector('.tc-art'), bub = wrap.querySelector('.tc-bubble');
@@ -1858,13 +2034,84 @@ function introduce(card){
   bub.classList.remove('show'); art.classList.remove('hop'); void art.offsetWidth;
   bub.classList.add('show'); art.classList.add('hop');
   clearTimeout(bub._t); bub._t = setTimeout(() => bub.classList.remove('show'), 4200);
-  sndRibbit(id === 'oyabun');
-  setTimeout(() => speakIntro(id), 380);
+  sndCall(id);
 }
 document.addEventListener('click', (e) => {
   const a = e.target.closest('.train-card .tc-art');
   if(a) introduce(a.closest('.train-card'));
 });
+
+
+/* =========================================================
+   あいぼう（サイコロを ふる カエル）
+   ずかんで あつめた カエルから えらべる。ニホンアマガエルは さいしょから いっしょ
+   ========================================================= */
+const HERO_DEFAULT = 'amagaeru';
+let heroId = HERO_DEFAULT;
+function heroOK(id){ return id === HERO_DEFAULT || (collection[id] || 0) > 0; }
+function renderHero(){
+  if(!heroOK(heroId)) heroId = HERO_DEFAULT;
+  const it = ITEMS.find(x => x.id === heroId);
+  const hf = document.getElementById('heroFrog');
+  if(hf && it) hf.innerHTML = trainSVG(it);
+  const hb = document.getElementById('heroBubble'); if(hb) hb.classList.remove('show');
+}
+function heroSay(){
+  const hb = document.getElementById('heroBubble'), hf = document.getElementById('heroFrog');
+  if(!hb || !hf || rolling) return;
+  hb.textContent = INTRO[heroId] || '';
+  hb.classList.remove('show'); hf.classList.remove('hop'); void hf.offsetWidth;
+  hb.classList.add('show'); hf.classList.add('hop');
+  clearTimeout(hb._t); hb._t = setTimeout(() => hb.classList.remove('show'), 3800);
+  sndCall(heroId);
+}
+/* JUMP：カエルが とびあがって ブロックを たたく。たたくまでの じかん（ミリ秒）を かえす */
+function heroLeap(){
+  const hf = document.getElementById('heroFrog');
+  const dice = diceArea._dice || [];
+  if(!hf || !dice.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+  const hb = document.getElementById('heroBubble'); if(hb) hb.classList.remove('show');
+  const hr = hf.getBoundingClientRect();
+  const mid = dice[Math.floor((dice.length - 1) / 2)]._jumper.getBoundingClientRect();
+  const headTop = hr.top + hr.height * 0.34;           // 絵の なかの カエルの あたまの たかさ
+  const jh = Math.max(30, headTop - mid.bottom + 6);
+  hf.style.setProperty('--jh', (-jh) + 'px');
+  hf.classList.remove('hop', 'leap'); void hf.offsetWidth; hf.classList.add('leap');
+  const pad = document.getElementById('heroPad'); pad.classList.remove('squish'); void pad.offsetWidth; pad.classList.add('squish');
+  sndFrogJump();
+  setTimeout(() => {
+    sndBlockHit();
+    const pw = document.getElementById('heroPow');
+    pw.style.top = (mid.bottom - document.getElementById('hero').getBoundingClientRect().top - 10) + 'px';
+    pw.classList.remove('go'); void pw.offsetWidth; pw.classList.add('go');
+  }, 300);
+  setTimeout(() => { sndPeta(); pad.classList.remove('squish'); void pad.offsetWidth; pad.classList.add('squish'); }, 860);
+  setTimeout(() => sndCall(heroId), 980);
+  setTimeout(() => hf.classList.remove('leap'), 1050);
+  return 300;
+}
+
+/* あいぼう えらび */
+function openPick(){
+  const g = document.getElementById('pickGrid');
+  g.innerHTML = '';
+  ITEMS.forEach(it => {
+    const ok = heroOK(it.id);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'coll-cell pick-cell ' + (ok ? 'got ' + it.rarity : 'locked') + (it.id === heroId ? ' picked' : '');
+    b.innerHTML = '<span class="coll-art">' + trainSVG(it) + '</span><span class="coll-name">' + (ok ? rb(it.name) : '？？？') + '</span>';
+    if(ok) b.addEventListener('click', () => {
+      heroId = it.id; saveState(true); renderHero();
+      document.getElementById('pickOverlay').classList.remove('show');
+      setTimeout(heroSay, 250);
+    });
+    g.appendChild(b);
+  });
+  document.getElementById('pickOverlay').classList.add('show');
+  tone(700, 0.08, 'triangle', 0.1);
+}
+document.addEventListener('DOMContentLoaded', () => {});
 
 const collection = {};       // id -> もっている かず
 const newItems = new Set();  // ずかんで NEW! を出す用
@@ -1984,7 +2231,6 @@ function openGachaAnim(item, isNew){
   }, openDelay);
 }
 function closeGacha(){
-  try{ speechSynthesis.cancel(); }catch(e){}
   gachaOverlay.classList.remove('show');
   gachaRays.classList.remove('go','gold');
 }
@@ -2041,7 +2287,7 @@ function openDetail(it){
   document.getElementById('detailOverlay').classList.add('show');
   tone(880,0.06,'triangle',0.1); tone(1175,0.08,'triangle',0.1,0.05);
 }
-function closeDetail(){ try{ speechSynthesis.cancel(); }catch(e){} document.getElementById('detailOverlay').classList.remove('show'); }
+function closeDetail(){ document.getElementById('detailOverlay').classList.remove('show'); }
 document.getElementById('dtClose').addEventListener('click', closeDetail);
 document.getElementById('detailOverlay').addEventListener('click', (e) => { if(e.target.id === 'detailOverlay') closeDetail(); });
 
@@ -2293,6 +2539,17 @@ devClearBtn.addEventListener('click', () => {
 
 /* 初期化 */
 loadState();                       // ほぞんデータを よみこむ
+renderHero();
+document.getElementById('heroFrog').addEventListener('click', () => { getCtx(); heroSay(); });
+document.getElementById('heroPick').addEventListener('click', () => { getCtx(); openPick(); });
+document.getElementById('pickClose').addEventListener('click', () => document.getElementById('pickOverlay').classList.remove('show'));
+document.getElementById('pickOverlay').addEventListener('click', e => { if(e.target.id === 'pickOverlay') e.target.classList.remove('show'); });
+// ガチャ・ずかん ボタンに カエルの 絵
+(function(){
+  const g = document.getElementById('gachaBtn'), c = document.getElementById('collectionBtn');
+  g.innerHTML = g.innerHTML.replace('🎁 ', '<span class="rb-frog">' + trainSVG(ITEMS.find(x => x.id === 'cobalt')) + '</span>');
+  c.innerHTML = c.innerHTML.replace('🐸 ', '<span class="rb-frog">' + trainSVG(ITEMS.find(x => x.id === 'amagaeru')) + '</span>');
+})();
 
 // えらんでいた サイコロ（いろボタン または お題）を ふくげん
 if(currentPreset === 'custom'){
