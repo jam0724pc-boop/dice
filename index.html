@@ -693,6 +693,16 @@
   .tc-mania-h{ font-family:'Mochiy Pop P One'; font-size:13px; color:var(--blue-deep); margin-bottom:2px; }
   .tc-mania-b{ font-weight:700; font-size:14px; color:var(--ink); line-height:2; }
   .gi-rarity ruby rt{ color:inherit; }
+  .tc-art{ cursor:pointer; }
+  .photo-btn{ font-family:'Mochiy Pop P One'; font-size:15px; color:#fff; cursor:pointer; margin:4px auto 2px; display:block;
+    padding:8px 18px; border-radius:999px; border:3px solid #1f6f3a; background:linear-gradient(180deg,#5fd07a,#2f9e4f); box-shadow:0 4px 0 #1f6f3a; }
+  .photo-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #1f6f3a; }
+  .tc-photo{ width:min(320px,80vw); margin:4px auto 0; cursor:pointer; }
+  .tc-photo .ph-img{ width:100%; max-height:46dvh; object-fit:contain; border-radius:16px; border:4px solid var(--ink); background:#f4f7fb; display:block; animation:itemPop .35s ease; }
+  .tc-photo .ph-msg{ font-weight:800; font-size:15px; color:var(--ink-soft); padding:40px 10px; background:#f2f6ff; border-radius:16px; border:3px dashed #9fb3e6; line-height:1.8; }
+  .tc-photo .ph-note{ font-weight:800; font-size:13px; color:var(--ink); margin-top:4px; }
+  .tc-photo .ph-credit{ font-size:10px; color:var(--ink-soft); margin-top:3px; line-height:1.4; word-break:break-all; }
+  .tc-photo .ph-credit a{ color:var(--blue-deep); }
 
   .detail-overlay{ z-index:55; }
   .detail-card{ background:var(--panel); border:6px solid var(--ink); border-radius:30px; padding:14px 18px;
@@ -1703,10 +1713,105 @@ function cardHTML(it){
     '<div class="tc-top"><span class="tc-co ' + G.cls + '">' + rb(G.label) + '</span>' +
       '<span class="tc-now">📏 ' + it.size + '</span></div>' +
     '<div class="tc-art">' + trainSVG(it) + '</div>' +
+    photoBoxHTML(it) +
     '<div class="tc-name">' + rb(it.name) + '</div>' +
     '<div class="tc-desc">' + rb(it.desc) + '</div>' +
     '<div class="tc-mania"><div class="tc-mania-h">🔍 もっと しりたい！</div><div class="tc-mania-b">' + rb(it.mania) + '</div></div>';
 }
+
+
+/* =========================================================
+   ホンモノの しゃしん（タップで 絵 ⇔ しゃしん）
+   ウィキペディア／ウィキメディア・コモンズの 自由に つかえる しゃしんを、
+   とった人と ライセンスを そえて 出します（インターネットが ひつよう）
+   ========================================================= */
+const PHOTO = {"amagaeru": {"en": "Japanese tree frog", "ja": "ニホンアマガエル"}, "amagaeru_br": {"q": "Dryophytes japonicus brown", "en": "Japanese tree frog", "ja": "ニホンアマガエル", "note": "いろは、そのときに よって ちがうよ"}, "schlegel": {"en": "Zhangixalus schlegelii", "ja": "シュレーゲルアオガエル"}, "moriao": {"en": "Zhangixalus arboreus", "ja": "モリアオガエル"}, "tonosama": {"en": "Pelophylax nigromaculatus", "ja": "トノサマガエル"}, "tsuchi": {"en": "Glandirana rugosa", "ja": "ツチガエル"}, "numa": {"en": "Fejervarya kawamurai", "ja": "ヌマガエル"}, "nihonaka": {"en": "Rana japonica", "ja": "ニホンアカガエル"}, "yamaaka": {"en": "Rana ornativentris", "ja": "ヤマアカガエル"}, "hiki": {"ja": "アズマヒキガエル", "en": "Bufo japonicus"}, "ushi": {"en": "American bullfrog", "ja": "ウシガエル"}, "kajika": {"en": "Buergeria buergeri", "ja": "カジカガエル"}, "ishikawa": {"en": "Odorrana ishikawae", "ja": "オキナワイシカワガエル"}, "akame": {"en": "Agalychnis callidryas", "ja": "アカメアマガエル"}, "berutsuno": {"en": "Ceratophrys ornata", "ja": "ベルツノガエル"}, "tsuno_albino": {"q": "Ceratophrys cranwelli albino", "en": "Ceratophrys cranwelli", "note": "ふつうの いろの しゃしんの ことも あるよ"}, "tomato": {"en": "Dyscophus antongilii", "ja": "トマトガエル"}, "glass": {"en": "Hyalinobatrachium fleischmanni", "ja": "アマガエルモドキ科"}, "koke": {"en": "Theloderma corticale", "ja": "ベトナムコケガエル"}, "ieame": {"en": "Australian green tree frog", "ja": "イエアメガエル"}, "suzu": {"en": "Oriental fire-bellied toad", "ja": "チョウセンスズガエル"}, "mantella": {"en": "Golden mantella", "ja": "キンイロアデガエル"}, "milk": {"en": "Trachycephalus resinifictrix", "ja": "ジュウジメドクアマガエル"}, "afriushi": {"en": "African bullfrog", "ja": "アフリカウシガエル"}, "budgett": {"en": "Lepidobatrachus laevis", "ja": "バジェットガエル"}, "cobalt": {"q": "Dendrobates tinctorius azureus", "en": "Dendrobates tinctorius", "ja": "コバルトヤドクガエル"}, "ichigo": {"en": "Oophaga pumilio", "ja": "イチゴヤドクガエル"}, "kiobi": {"en": "Dendrobates leucomelas", "ja": "キオビヤドクガエル"}, "madara": {"en": "Dendrobates auratus", "ja": "マダラヤドクガエル"}, "moudoku": {"en": "Phyllobates terribilis", "ja": "モウドクフキヤガエル"}, "aizome": {"en": "Dendrobates tinctorius", "ja": "アイゾメヤドクガエル", "note": "いろや もようの ちがう なかまが たくさん いるよ"}, "miiro": {"en": "Epipedobates tricolor", "ja": "ミイロヤドクガエル"}, "amime": {"en": "Ranitomeya reticulata", "ja": "アミメヤドクガエル"}, "oyabun": {"q": "Dendrobates tinctorius azureus", "en": "Dendrobates tinctorius", "note": "おやぶんの しゃしんは ひみつ！ モデルの コバルトヤドクガエルだよ"}};
+const photoCache = {};
+const PHOTO_KEY = 'frogPhotoCache_v1';
+try{ Object.assign(photoCache, JSON.parse(localStorage.getItem(PHOTO_KEY) || '{}')); }catch(e){}
+
+function apiGet(host, params){
+  const u = 'https://' + host + '/w/api.php?' + new URLSearchParams(Object.assign({ action:'query', format:'json', origin:'*' }, params));
+  return fetch(u).then(r => { if(!r.ok) throw new Error('http'); return r.json(); });
+}
+function stripTags(h){ const d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').trim().replace(/\s+/g, ' '); }
+function firstPage(j){ const ps = j && j.query && j.query.pages; return ps ? Object.values(ps)[0] : null; }
+function credit(ii){
+  const m = (ii && ii.extmetadata) || {};
+  return {
+    artist: stripTags(m.Artist && m.Artist.value).slice(0, 60) || '不明',
+    license: stripTags(m.LicenseShortName && m.LicenseShortName.value) || '',
+    page: ii && ii.descriptionurl || ''
+  };
+}
+async function fromCommonsSearch(q){
+  const j = await apiGet('commons.wikimedia.org', { generator:'search', gsrsearch:q + ' filetype:bitmap', gsrnamespace:6, gsrlimit:1, prop:'imageinfo', iiprop:'url|extmetadata', iiurlwidth:800 });
+  const p = firstPage(j); const ii = p && p.imageinfo && p.imageinfo[0];
+  if(!ii || !ii.thumburl) return null;
+  return Object.assign({ src: ii.thumburl }, credit(ii));
+}
+async function fromWiki(lang, title){
+  const j = await apiGet(lang + '.wikipedia.org', { titles:title, redirects:1, prop:'pageimages', piprop:'thumbnail|name', pithumbsize:800 });
+  const p = firstPage(j);
+  if(!p || !p.thumbnail || !p.pageimage) return null;
+  let c = { artist:'', license:'', page:'https://' + lang + '.wikipedia.org/wiki/File:' + encodeURIComponent(p.pageimage) };
+  try{
+    const k = await apiGet('commons.wikimedia.org', { titles:'File:' + p.pageimage, prop:'imageinfo', iiprop:'extmetadata|url' });
+    const kp = firstPage(k); const ii = kp && kp.imageinfo && kp.imageinfo[0];
+    if(ii) c = credit(ii);
+  }catch(e){}
+  return Object.assign({ src: p.thumbnail.source }, c);
+}
+async function findPhoto(id){
+  if(photoCache[id]) return photoCache[id];
+  const P = PHOTO[id] || {};
+  const tries = [];
+  if(P.q)  tries.push(() => fromCommonsSearch(P.q));
+  if(P.en) tries.push(() => fromWiki('en', P.en));
+  if(P.ja) tries.push(() => fromWiki('ja', P.ja));
+  let net = false;
+  for(const t of tries){
+    try{ const r = await t(); net = true; if(r){ photoCache[id] = r; try{ localStorage.setItem(PHOTO_KEY, JSON.stringify(photoCache)); }catch(e){} return r; } }
+    catch(e){ /* つぎを ためす */ }
+  }
+  throw new Error(net ? 'none' : 'offline');
+}
+
+function photoBoxHTML(it){
+  return '<div class="tc-photo" data-id="' + it.id + '" hidden></div>' +
+    '<button class="photo-btn" type="button" data-id="' + it.id + '">📷 ホンモノを みる</button>';
+}
+async function togglePhoto(btn){
+  const card = btn.closest('.train-card'); if(!card) return;
+  const box = card.querySelector('.tc-photo'), art = card.querySelector('.tc-art');
+  const id = btn.dataset.id;
+  if(!box.hidden){ box.hidden = true; art.hidden = false; btn.textContent = '📷 ホンモノを みる'; tone(660,0.06,'triangle',0.1); return; }
+  box.hidden = false; art.hidden = true; btn.textContent = '🎨 えに もどす';
+  tone(880,0.06,'triangle',0.1); tone(1320,0.08,'triangle',0.1,0.05);
+  box.innerHTML = '<div class="ph-msg">🔍 しゃしんを さがしているよ…</div>';
+  try{
+    const r = await findPhoto(id);
+    if(box.hidden) return;
+    const note = (PHOTO[id] || {}).note;
+    box.innerHTML =
+      '<img class="ph-img" alt="" src="' + r.src + '">' +
+      (note ? '<div class="ph-note">' + note + '</div>' : '') +
+      '<div class="ph-credit">しゃしん：' + (r.artist || '') + (r.license ? '／' + r.license : '') +
+      '（<a href="' + r.page + '" target="_blank" rel="noopener">Wikimedia</a>）</div>';
+    box.querySelector('.ph-img').addEventListener('error', () => { box.innerHTML = '<div class="ph-msg">しゃしんを よみこめなかったよ。もういちど ためしてね。</div>'; delete photoCache[id]; });
+  }catch(e){
+    if(box.hidden) return;
+    box.innerHTML = '<div class="ph-msg">' + (e.message === 'offline'
+      ? '📶 インターネットに つながっていないので、いまは みられないよ。'
+      : 'ごめんね、しゃしんが みつからなかったよ。') + '</div>';
+  }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.photo-btn');
+  if(b){ e.stopPropagation(); togglePhoto(b); return; }
+  const a = e.target.closest('.train-card .tc-art, .train-card .tc-photo');
+  if(a && !e.target.closest('a')){ const btn = a.closest('.train-card').querySelector('.photo-btn'); if(btn) togglePhoto(btn); }
+});
 
 const collection = {};       // id -> もっている かず
 const newItems = new Set();  // ずかんで NEW! を出す用
